@@ -22,7 +22,7 @@ async function resolveRoomAccess(user, roomId) {
 
   if (roomId.startsWith('club:')) {
     const clubId = roomId.slice(5);
-    const club = await Club.findById(clubId);
+    const club = await Club.findOne({ _id: clubId, archivedAt: null });
     if (!club) throw new AppError('Club room not found.', 404, 'ROOM_NOT_FOUND');
 
     const isAdminOrHost = user.role === 'admin' || club.hostId.equals(user._id);
@@ -92,7 +92,7 @@ const listRooms = asyncHandler(async (req, res) => {
 
   let clubs = [];
   if (req.user.role === 'admin') {
-    clubs = await Club.find().sort({ isOfficialSeed: -1, createdAt: 1 }).lean();
+    clubs = await Club.find({ archivedAt: null }).sort({ isOfficialSeed: -1, createdAt: 1 }).lean();
   } else {
     const approvedMemberships = await Membership.find({
       userId: req.user._id,
@@ -100,6 +100,7 @@ const listRooms = asyncHandler(async (req, res) => {
     }).lean();
     const clubIds = approvedMemberships.map((m) => m.clubId);
     clubs = await Club.find({
+      archivedAt: null,
       $or: [{ _id: { $in: clubIds } }, { hostId: req.user._id }],
     })
       .sort({ isOfficialSeed: -1, createdAt: 1 })

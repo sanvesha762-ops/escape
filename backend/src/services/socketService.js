@@ -16,7 +16,7 @@ async function canJoinRoom(user, roomId) {
   if (roomId.startsWith('club:')) {
     const clubId = roomId.slice(5);
     if (user.role === 'admin') return true;
-    const club = await Club.findById(clubId);
+    const club = await Club.findOne({ _id: clubId, archivedAt: null });
     if (!club) return false;
     if (club.hostId.equals(user._id)) return true;
     const membership = await Membership.findOne({

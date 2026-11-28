@@ -22,7 +22,7 @@ function requireRole(...allowedRoles) {
 
 const requireClubHostOnly = asyncHandler(async (req, res, next) => {
   const clubId = req.params.clubId || req.params.id;
-  const club = await Club.findById(clubId);
+  const club = await Club.findOne({ _id: clubId, archivedAt: null });
   if (!club) {
     throw new AppError('Club not found.', 404, 'CLUB_NOT_FOUND');
   }
@@ -39,7 +39,7 @@ const requireClubHostOnly = asyncHandler(async (req, res, next) => {
 
 const requireClubHostOrAdmin = asyncHandler(async (req, res, next) => {
   const clubId = req.params.clubId || req.params.id;
-  const club = await Club.findById(clubId);
+  const club = await Club.findOne({ _id: clubId, archivedAt: null });
   if (!club) {
     throw new AppError('Club not found.', 404, 'CLUB_NOT_FOUND');
   }
@@ -59,7 +59,7 @@ const requireClubHostOrAdmin = asyncHandler(async (req, res, next) => {
 
 const requireApprovedMemberOrAdmin = asyncHandler(async (req, res, next) => {
   const clubId = req.params.clubId || req.params.id;
-  const club = await Club.findById(clubId);
+  const club = await Club.findOne({ _id: clubId, archivedAt: null });
   if (!club) {
     throw new AppError('Club not found.', 404, 'CLUB_NOT_FOUND');
   }

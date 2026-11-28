@@ -10,7 +10,7 @@ Readers often keep reading progress, book recommendations, and book-club convers
 
 ## B. Solution & Technology Stack
 
-The interface is a responsive React application with a warm “strawberry picnic” visual theme. The Admin Portal is visible in the navigation for examiners and all visitors. Visitors see a clearly labeled, read-only Admin Portal preview with fictional sample records; it never displays live requests or private chat. Real admin controls and data remain protected by role-based API authorization. The portal includes approval queues for club requests, member invites, meetup proposals, and a room-based view of club group chats. The Express API uses MongoDB/Mongoose for stored data, JWT authentication for protected actions, Socket.IO for live chat, Multer for attachment uploads, and optional Gemini/OpenAI integration for discussion prompts.
+The interface is a responsive React application with a warm “strawberry picnic” visual theme. The Admin Portal is visible in the navigation for examiners and all visitors. Visitors see a clearly labeled, interactive Admin Portal demo with fictional sample records; its approval, report, club-removal, and chat actions affect demo data only and never display live requests or private chat. Signing in as an admin provides live controls and data protected by role-based API authorization. The portal includes approval queues for club requests, member invites, meetup proposals, club management, and a room-based view of club group chats. The Express API uses MongoDB/Mongoose for stored data, JWT authentication for protected actions, Socket.IO for live chat, Multer for attachment uploads, and optional Gemini/OpenAI integration for discussion prompts.
 
 Implemented areas include account registration, refresh-token rotation and logout; a shared book catalog; personal reading status, page progress, private notes, ratings, reviews and quotes; five seeded genre clubs; club membership and club creation requests; club posts and comments; online/offline meetup proposals and RSVPs; real-time room chat with file attachments; book listings and private trade offers with dual confirmation/reporting; admin review flows; activity records; and optional AI discussion prompts. See the API reference below for available endpoints. Club shelves include real published titles with ISBN-linked Open Library cover images and book-record links; if a cover is unavailable, ESCAPE displays its designed fallback cover. Running `npm run seed` again safely adds these titles and club shelf entries to an existing seeded database.
 
@@ -64,7 +64,7 @@ These are catalog records and links to public book records, not book text. Cover
    npm run seed
    ```
 
-   The seeded local demo password is `EscapePassword123!`. Sign in as `admin@escape.club` to use live approval tools locally. Visitors who are not admins see only the read-only sample preview. Demo account emails are `admin@escape.club`, `priya@escape.club`, and the host accounts `amara@escape.club`, `june@escape.club`, `rowan@escape.club`, `sana@escape.club`, and `isha@escape.club`.
+   The seeded local demo password is `EscapePassword123!`. Sign in as `admin@escape.club` to use live approval tools locally. Visitors who are not admins can use the interactive sample preview; its controls change fictional demo data only. Demo account emails are `admin@escape.club`, `priya@escape.club`, and the host accounts `amara@escape.club`, `june@escape.club`, `rowan@escape.club`, `sana@escape.club`, and `isha@escape.club`.
 
 5. Start both development servers from the project root:
 
@@ -84,7 +84,7 @@ The backend template is `backend/.env.example`. Key values are `PORT`, `CLIENT_O
 
 - **Reader:** registers, manages a personal collection and private reading notes, requests club membership, participates after approval, proposes meetups, chats, lists books, makes/accepts trade offers, confirms exchanges, and reports problems.
 - **Club host:** all reader capabilities, plus maintains their own club’s details and shelf and may approve or decline membership requests for that club.
-- **Admin:** approves or declines member club-creation requests and meetup proposals, can review community activity, and can inspect a trade conversation when a problem is reported. Admin decisions are available through the protected admin API.
+- **Admin:** approves or declines member club-creation requests and meetup proposals, can review community activity, inspect reported trade conversations, and archive active clubs from public browsing and club chats. Admin decisions are available through the protected admin API.
 
 ## E. Actor-Wise API Documentation
 
@@ -154,6 +154,8 @@ All API paths are relative to `http://localhost:5001/api`. Protected routes requ
 | Method | Endpoint | Purpose | Access |
 |---|---|---|---|
 | GET | `/admin/dashboard` | Review club requests, memberships, meetups, reports, activity | Admin |
+| GET | `/admin/clubs` | List active clubs for management | Admin |
+| DELETE | `/admin/clubs/:id` | Archive a club (hides it from club browsing and chat, retaining its records) | Admin |
 | PATCH | `/admin/club-requests/:requestId/decision` | Approve/decline club request | Admin |
 | PATCH | `/admin/meetups/:meetupId/decision` | Approve/decline meetup | Admin |
 | PATCH | `/admin/clubs/:id/members/:membershipId/decision` | Decide membership request | Admin |

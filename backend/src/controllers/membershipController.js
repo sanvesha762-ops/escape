@@ -5,7 +5,7 @@ const { recordActivity } = require('../services/activityService');
 const { AppError, asyncHandler } = require('../utils/errors');
 
 const requestToJoinClub = asyncHandler(async (req, res) => {
-  const club = await Club.findById(req.params.id);
+  const club = await Club.findOne({ _id: req.params.id, archivedAt: null });
   if (!club) {
     throw new AppError('Club not found.', 404, 'CLUB_NOT_FOUND');
   }
@@ -60,7 +60,7 @@ const requestToJoinClub = asyncHandler(async (req, res) => {
 });
 
 const listClubMemberships = asyncHandler(async (req, res) => {
-  const club = await Club.findById(req.params.id);
+  const club = await Club.findOne({ _id: req.params.id, archivedAt: null });
   if (!club) {
     throw new AppError('Club not found.', 404, 'CLUB_NOT_FOUND');
   }

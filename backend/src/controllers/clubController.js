@@ -8,7 +8,7 @@ const { AppError, asyncHandler } = require('../utils/errors');
 
 const listClubs = asyncHandler(async (req, res) => {
   const { genre } = req.query;
-  const match = {};
+  const match = { archivedAt: null };
   if (genre && genre !== 'all') {
     match.genre = { $regex: new RegExp(`^${String(genre).trim()}$`, 'i') };
   }
@@ -80,7 +80,7 @@ const listClubs = asyncHandler(async (req, res) => {
 });
 
 const getClubDetail = asyncHandler(async (req, res) => {
-  const club = await Club.findById(req.params.id).populate('hostId', 'name email role bio').lean();
+  const club = await Club.findOne({ _id: req.params.id, archivedAt: null }).populate('hostId', 'name email role bio').lean();
   if (!club) {
     throw new AppError('Club not found.', 404, 'CLUB_NOT_FOUND');
   }

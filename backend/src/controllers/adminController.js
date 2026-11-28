@@ -63,6 +63,33 @@ const getAdminDashboard = asyncHandler(async (req, res) => {
   });
 });
 
+const getAdminClubs = asyncHandler(async (_req, res) => {
+  const clubs = await Club.find({ archivedAt: null })
+    .populate('hostId', 'name email')
+    .sort({ isOfficialSeed: -1, createdAt: 1 })
+    .lean();
+  res.json({ clubs });
+});
+
+const archiveClub = asyncHandler(async (req, res) => {
+  const club = await Club.findOne({ _id: req.params.id, archivedAt: null });
+  if (!club) throw new AppError('Active club not found.', 404, 'CLUB_NOT_FOUND');
+
+  club.archivedAt = new Date();
+  club.archivedBy = req.user._id;
+  await club.save();
+  await recordActivity({
+    actor: req.user,
+    action: 'CLUB_ARCHIVED',
+    targetType: 'Club',
+    targetId: club._id,
+    clubId: club._id,
+    summary: `Admin ${req.user.name} removed the club "${club.name}" from ESCAPE.`,
+  });
+
+  res.json({ message: `"${club.name}" was removed from the active clubs.`, club });
+});
+
 const decideClubRequest = asyncHandler(async (req, res) => {
   const { decision } = req.body;
   if (!['Approved', 'Declined'].includes(decision)) {
@@ -239,6 +266,8 @@ const resolveTradeReport = asyncHandler(async (req, res) => {
 
 module.exports = {
   getAdminDashboard,
+  getAdminClubs,
+  archiveClub,
   decideClubRequest,
   decideMeetupProposal,
   reviewReportedTradeChat,
