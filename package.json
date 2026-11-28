@@ -1,0 +1,17 @@
+{
+  "name": "escape-book-club-capstone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ESCAPE \u2014 A cozy full-stack book-club and book-trading application for dear escapers",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "node scripts/dev.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "build:frontend": "npm --prefix frontend run build",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test",
+    "env-check": "npm --prefix backend run env-check"
+  }
+}
