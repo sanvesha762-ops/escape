@@ -22,47 +22,27 @@ ESCAPE is a cozy full-stack reading community for “dear escapers.” Readers c
 
 ### How the pieces fit together
 
-```mermaid
-flowchart LR
-    Reader[Dear escaper] --> UI[React + Vite]
-    UI -->|REST / JSON| API[Express API]
-    UI <-->|Socket.IO| API
-    API --> DB[(MongoDB + Mongoose)]
-    API --> Covers[Open Library covers]
-    API -. optional prompts .-> AI[Gemini or OpenAI]
-
-    classDef reader fill:#fff0e8,stroke:#df8d86,color:#563842,stroke-width:2px;
-    classDef frontend fill:#ffe0e4,stroke:#cb526b,color:#563842,stroke-width:2px;
-    classDef backend fill:#f8d8c3,stroke:#d78d55,color:#563842,stroke-width:2px;
-    classDef database fill:#e0ead8,stroke:#78916c,color:#33432d,stroke-width:2px;
-    classDef external fill:#eee4f5,stroke:#9b7caf,color:#493653,stroke-width:2px;
-    class Reader reader;
-    class UI frontend;
-    class API backend;
-    class DB database;
-    class Covers,AI external;
-```
+| Part | Technology or service | What it does | Connection |
+|---|---|---|---|
+| **Reader** | Browser | Uses ESCAPE to track books, join clubs, chat, arrange exchanges, and review the admin demo | Interacts with the React app |
+| **Web app** | React + Vite | Displays the pages, forms, book shelves, and role-aware controls | Calls the API with REST/JSON and joins live chat with Socket.IO |
+| **Application API** | Node.js + Express | Handles requests, authentication, permissions, uploads, and app workflows | Reads and writes MongoDB; emits and receives chat events |
+| **Database** | MongoDB + Mongoose | Stores accounts, clubs, books, membership requests, posts, meetups, reports, and trades | Accessed by the Express API |
+| **Live chat** | Socket.IO | Delivers room messages in real time | Connects the browser to the API; room access follows club membership |
+| **Book covers** | Open Library | Supplies cover artwork for catalog books when an ISBN image is available | Loaded by the browser; designed covers are used as fallbacks |
+| **Optional discussion prompts** | Gemini or OpenAI | Generates book-club discussion questions when configured | Called by the API only when an AI provider key is set |
 
 ### A typical ESCAPE journey
 
-```mermaid
-flowchart LR
-    A[Create account] --> B[Browse a genre club]
-    B --> C[Request to join]
-    C --> D{Host approves?}
-    D -->|Yes| E[Read club books and join chat]
-    E --> F[Track pages in My Books]
-    E --> G[Suggest a meetup]
-    F --> H[Offer or exchange a book]
-    G --> I[Admin reviews meetup]
+| Step | What happens | Result |
+|---:|---|---|
+| **1** | A reader creates an account and browses a genre club | They find a club that matches their reading interests |
+| **2** | The reader requests to join | The host reviews the membership request |
+| **3** | The host approves or declines | Approved readers can open that club’s books and chat; other club chats remain locked |
+| **4** | The reader tracks pages in **My Books**, joins discussion, and suggests a meetup | Reading progress is saved; meetup proposals go to the admin for review |
+| **5** | The reader offers or exchanges a book | Trade details and private chat stay limited to the participants; either participant can report a problem to the admin |
+| **6** | The admin reviews submitted requests and reports | Decisions and moderation actions are handled in the protected admin portal |
 
-    classDef start fill:#ffe0e4,stroke:#cb526b,color:#563842,stroke-width:2px;
-    classDef action fill:#fff0e8,stroke:#df8d86,color:#563842,stroke-width:2px;
-    classDef review fill:#e0ead8,stroke:#78916c,color:#33432d,stroke-width:2px;
-    class A start;
-    class B,C,E,F,G,H action;
-    class D,I review;
-```
 
 ## A. Problem Statement
 
