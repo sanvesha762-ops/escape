@@ -2,6 +2,68 @@
 
 ESCAPE is a cozy full-stack reading community for “dear escapers.” Readers can keep a personal page-number reading tracker, join genre clubs, share conversations, propose meetups, and arrange book exchanges. Community requests and sensitive actions are handled through the admin portal.
 
+<p align="center">
+  <img src="https://img.shields.io/badge/ESCAPE-Read%20%26%20Belong-cb526b?style=for-the-badge" alt="ESCAPE — Read and Belong" />
+  <img src="https://img.shields.io/badge/React-Frontend-61dafb?style=for-the-badge&logo=react&logoColor=20232a" alt="React frontend" />
+  <img src="https://img.shields.io/badge/Express-API-333333?style=for-the-badge&logo=express" alt="Express API" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-47a248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB database" />
+  <img src="https://img.shields.io/badge/Socket.IO-Live%20chat-111111?style=for-the-badge&logo=socketdotio" alt="Socket.IO live chat" />
+</p>
+
+## ✨ Project at a glance
+
+| Area | What dear escapers can do | What the project demonstrates |
+|---|---|---|
+| **My Books** | Save books, track reading status and page numbers, and keep private notes, quotes, ratings, and reviews | CRUD, forms, validation, user-owned data |
+| **Clubs** | Discover genre groups, request membership, explore club shelves, post, comment, and suggest meetups | Relationships, approvals, role-based access, CRUD |
+| **Chat** | Chat in the All Escapers room or an approved club room; trade chats are private to participants | Socket.IO, room access, file uploads |
+| **Trade** | List books, exchange offers, confirm handoffs, and report a problem | REST workflows, authorization, state transitions |
+| **Admin Portal** | Review requests and reports, manage active clubs, and inspect club conversations | Admin roles, review queues, activity records |
+
+### How the pieces fit together
+
+```mermaid
+flowchart LR
+    Reader[Dear escaper] --> UI[React + Vite]
+    UI -->|REST / JSON| API[Express API]
+    UI <-->|Socket.IO| API
+    API --> DB[(MongoDB + Mongoose)]
+    API --> Covers[Open Library covers]
+    API -. optional prompts .-> AI[Gemini or OpenAI]
+
+    classDef reader fill:#fff0e8,stroke:#df8d86,color:#563842,stroke-width:2px;
+    classDef frontend fill:#ffe0e4,stroke:#cb526b,color:#563842,stroke-width:2px;
+    classDef backend fill:#f8d8c3,stroke:#d78d55,color:#563842,stroke-width:2px;
+    classDef database fill:#e0ead8,stroke:#78916c,color:#33432d,stroke-width:2px;
+    classDef external fill:#eee4f5,stroke:#9b7caf,color:#493653,stroke-width:2px;
+    class Reader reader;
+    class UI frontend;
+    class API backend;
+    class DB database;
+    class Covers,AI external;
+```
+
+### A typical ESCAPE journey
+
+```mermaid
+flowchart LR
+    A[Create account] --> B[Browse a genre club]
+    B --> C[Request to join]
+    C --> D{Host approves?}
+    D -->|Yes| E[Read club books and join chat]
+    E --> F[Track pages in My Books]
+    E --> G[Suggest a meetup]
+    F --> H[Offer or exchange a book]
+    G --> I[Admin reviews meetup]
+
+    classDef start fill:#ffe0e4,stroke:#cb526b,color:#563842,stroke-width:2px;
+    classDef action fill:#fff0e8,stroke:#df8d86,color:#563842,stroke-width:2px;
+    classDef review fill:#e0ead8,stroke:#78916c,color:#33432d,stroke-width:2px;
+    class A start;
+    class B,C,E,F,G,H action;
+    class D,I review;
+```
+
 ## A. Problem Statement
 
 Readers often keep reading progress, book recommendations, and book-club conversations in separate places. Finding people who enjoy the same genres and arranging a safe book exchange can also be difficult. ESCAPE brings those activities into one moderated space.
