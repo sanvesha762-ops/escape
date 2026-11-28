@@ -10,7 +10,7 @@ Readers often keep reading progress, book recommendations, and book-club convers
 
 ## B. Solution & Technology Stack
 
-The interface is a responsive React application with a warm “strawberry picnic” visual theme. The Admin Portal is visible in the navigation for examiners and all visitors. Visitors see a clearly labeled, interactive Admin Portal demo with fictional sample records; its approval, report, club-removal, and chat actions affect demo data only and never display live requests or private chat. Signing in as an admin provides live controls and data protected by role-based API authorization. The portal includes approval queues for club requests, member invites, meetup proposals, club management, and a room-based view of club group chats. The Express API uses MongoDB/Mongoose for stored data, JWT authentication for protected actions, Socket.IO for live chat, Multer for attachment uploads, and optional Gemini/OpenAI integration for discussion prompts.
+The interface is a responsive React application with a warm “strawberry picnic” visual theme. The Admin Portal is visible in the navigation for examiners and all visitors. Visitors see a clearly labeled, interactive Admin Portal demo with fictional sample records; its approval, report, club-removal, and chat actions affect demo data only and never display live requests or private chat. Signing in as an admin provides live controls and data protected by role-based API authorization. The portal includes approval queues for club requests, member invites, meetup proposals, member problem reports, club management, and a room-based view of all active club chats. Readers can see each active club in the chat sidebar; clubs without approved membership are shown as locked. The Express API uses MongoDB/Mongoose for stored data, JWT authentication for protected actions, Socket.IO for live chat, Multer for attachment uploads, and optional Gemini/OpenAI integration for discussion prompts.
 
 Implemented areas include account registration, refresh-token rotation and logout; a shared book catalog; personal reading status, page progress, private notes, ratings, reviews and quotes; five seeded genre clubs; club membership and club creation requests; club posts and comments; online/offline meetup proposals and RSVPs; real-time room chat with file attachments; book listings and private trade offers with dual confirmation/reporting; admin review flows; activity records; and optional AI discussion prompts. See the API reference below for available endpoints. Club shelves include real published titles with ISBN-linked Open Library cover images and book-record links; if a cover is unavailable, ESCAPE displays its designed fallback cover. Running `npm run seed` again safely adds these titles and club shelf entries to an existing seeded database.
 
@@ -135,6 +135,7 @@ All API paths are relative to `http://localhost:5001/api`. Protected routes requ
 | PATCH | `/trades/offers/:offerId/decision` | Accept/decline received offer | Offer recipient |
 | POST | `/trades/offers/:offerId/confirm` | Confirm exchange completion | Trade participant |
 | POST | `/trades/offers/:offerId/report` | Report a trade issue | Trade participant |
+| POST | `/reports` | Send a problem report from Home, My Books, Clubs, Chat, or Trade | Signed in |
 | GET | `/ai/status` | Check optional AI availability | Public |
 | POST | `/ai/discussion-prompts` | Generate discussion prompts | Signed in |
 
@@ -161,6 +162,8 @@ All API paths are relative to `http://localhost:5001/api`. Protected routes requ
 | PATCH | `/admin/clubs/:id/members/:membershipId/decision` | Decide membership request | Admin |
 | GET | `/admin/trades/:offerId/chat` | Review reported trade chat | Admin; reported trade only |
 | PATCH | `/admin/trade-reports/:reportId` | Resolve trade report | Admin |
+| GET | `/admin/member-reports` | View member problem reports from site tabs | Admin |
+| PATCH | `/admin/member-reports/:reportId` | Mark a member report reviewed or resolved | Admin |
 
 ### Example requests
 

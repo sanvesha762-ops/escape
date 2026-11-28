@@ -23,6 +23,7 @@ app.use('/api/clubs', require('./routes/clubRoutes'));
 app.use('/api', require('./routes/clubChildRoutes'));
 app.use('/api/chat', require('./routes/chatRoutes'));
 app.use('/api/trades', require('./routes/tradeRoutes'));
+app.use('/api/reports', require('./routes/memberReportRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/ai', require('./routes/aiRoutes'));
 app.use(notFoundHandler);

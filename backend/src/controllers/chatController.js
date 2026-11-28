@@ -90,30 +90,21 @@ const listRooms = asyncHandler(async (req, res) => {
     },
   ];
 
-  let clubs = [];
-  if (req.user.role === 'admin') {
-    clubs = await Club.find({ archivedAt: null }).sort({ isOfficialSeed: -1, createdAt: 1 }).lean();
-  } else {
-    const approvedMemberships = await Membership.find({
-      userId: req.user._id,
-      status: 'approved',
-    }).lean();
-    const clubIds = approvedMemberships.map((m) => m.clubId);
-    clubs = await Club.find({
-      archivedAt: null,
-      $or: [{ _id: { $in: clubIds } }, { hostId: req.user._id }],
-    })
-      .sort({ isOfficialSeed: -1, createdAt: 1 })
-      .lean();
-  }
+  const [clubs, memberships] = await Promise.all([
+    Club.find({ archivedAt: null }).sort({ isOfficialSeed: -1, createdAt: 1 }).lean(),
+    Membership.find({ userId: req.user._id, status: 'approved' }).select('clubId').lean(),
+  ]);
+  const approvedClubIds = new Set(memberships.map((membership) => membership.clubId.toString()));
 
   for (const club of clubs) {
+    const canAccess = req.user.role === 'admin' || club.hostId.toString() === req.user._id.toString() || approvedClubIds.has(club._id.toString());
     rooms.push({
       roomId: `club:${club._id.toString()}`,
       roomType: 'club',
       clubId: club._id.toString(),
       name: club.name,
       note: `${club.genre} club`,
+      canAccess,
     });
   }
 
