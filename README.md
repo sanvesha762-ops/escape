@@ -10,7 +10,7 @@ Readers often keep reading progress, book recommendations, and book-club convers
 
 ## B. Solution & Technology Stack
 
-The interface is a responsive React application with a warm “strawberry picnic” visual theme. The Admin Portal is visible in the navigation for examiners and all visitors. Admin data remains protected by role-based API authorization; the local demo includes a one-click seeded admin sign-in after the database is seeded. The portal includes approval queues for club requests, member invites, meetup proposals, and a room-based view of club group chats. The Express API uses MongoDB/Mongoose for stored data, JWT authentication for protected actions, Socket.IO for live chat, Multer for attachment uploads, and optional Gemini/OpenAI integration for discussion prompts.
+The interface is a responsive React application with a warm “strawberry picnic” visual theme. The Admin Portal is visible in the navigation for examiners and all visitors. Visitors see a clearly labeled, read-only Admin Portal preview with fictional sample records; it never displays live requests or private chat. Real admin controls and data remain protected by role-based API authorization. The portal includes approval queues for club requests, member invites, meetup proposals, and a room-based view of club group chats. The Express API uses MongoDB/Mongoose for stored data, JWT authentication for protected actions, Socket.IO for live chat, Multer for attachment uploads, and optional Gemini/OpenAI integration for discussion prompts.
 
 Implemented areas include account registration, refresh-token rotation and logout; a shared book catalog; personal reading status, page progress, private notes, ratings, reviews and quotes; five seeded genre clubs; club membership and club creation requests; club posts and comments; online/offline meetup proposals and RSVPs; real-time room chat with file attachments; book listings and private trade offers with dual confirmation/reporting; admin review flows; activity records; and optional AI discussion prompts. See the API reference below for available endpoints. Club shelves include real published titles with ISBN-linked Open Library cover images and book-record links; if a cover is unavailable, ESCAPE displays its designed fallback cover. Running `npm run seed` again safely adds these titles and club shelf entries to an existing seeded database.
 
@@ -64,7 +64,7 @@ These are catalog records and links to public book records, not book text. Cover
    npm run seed
    ```
 
-   The seeded demo password is `EscapePassword123!`. Open the always-visible Admin Portal navigation item and choose **Open examiner demo portal** to sign in as `admin@escape.club` with the seeded demo account. The demo account is for local examination only; change/remove demo credentials before using a publicly reachable deployment. Demo account emails are `admin@escape.club`, `priya@escape.club`, and the host accounts `amara@escape.club`, `june@escape.club`, `rowan@escape.club`, `sana@escape.club`, and `isha@escape.club`. Change demo credentials before using a publicly reachable deployment.
+   The seeded local demo password is `EscapePassword123!`. Sign in as `admin@escape.club` to use live approval tools locally. Visitors who are not admins see only the read-only sample preview. Demo account emails are `admin@escape.club`, `priya@escape.club`, and the host accounts `amara@escape.club`, `june@escape.club`, `rowan@escape.club`, `sana@escape.club`, and `isha@escape.club`.
 
 5. Start both development servers from the project root:
 
